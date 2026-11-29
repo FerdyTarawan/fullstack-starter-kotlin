@@ -1,0 +1,101 @@
+[tools]
+java = "zulu-25"
+kotlin-toolchain = "0.14.1"
+node = "26"
+pnpm = "12.15.0"
+ktlint = "latest"
+
+# --- Setup ---
+[tasks.setup]
+description = "Install frontend dependencies and enable Git hooks"
+depends = ["web:install", "hooks:setup"]
+
+[tasks."hooks:setup"]
+description = "Point Git core.hooksPath to .githooks"
+run = "git config core.hooksPath .githooks && chmod +x .githooks/pre-commit"
+
+# --- Aggregated Polyglot Tasks ---
+[tasks.dev]
+description = "Run Spring Boot backend and Vite+ frontend together"
+depends = ["server:dev", "web:dev"]
+
+[tasks.build]
+description = "Build all Kotlin modules and React frontend"
+depends = ["kotlin:build", "web:build"]
+
+[tasks.test]
+description = "Run all Kotlin and React tests"
+depends = ["kotlin:test", "web:test"]
+
+[tasks.format]
+description = "Format Kotlin and frontend codebases"
+depends = ["kotlin:format", "web:format"]
+
+[tasks.lint]
+description = "Lint Kotlin and frontend codebases"
+depends = ["kotlin:lint", "web:lint"]
+
+[tasks.check]
+description = "Run all lint, format, typecheck, and test checks"
+depends = ["kotlin:lint", "web:check", "test"]
+
+# --- Kotlin / Backend Tasks ---
+[tasks."kotlin:build"]
+description = "Build Kotlin Toolchain modules (shared + server)"
+run = "./kotlin build"
+
+[tasks."kotlin:test"]
+description = "Run Kotlin Toolchain tests (shared + server)"
+run = "./kotlin test"
+
+[tasks."kotlin:format"]
+description = "Format Kotlin sources with ktlint"
+run = "ktlint --format 'shared/**/*.kt' 'server/**/*.kt'"
+
+[tasks."kotlin:lint"]
+description = "Lint Kotlin sources with ktlint"
+run = "ktlint 'shared/**/*.kt' 'server/**/*.kt'"
+
+[tasks."server:dev"]
+description = "Start Spring Boot dev server"
+run = "./kotlin run -m server"
+
+# --- Frontend (VitePlus + pnpm) Tasks ---
+[tasks."web:install"]
+description = "Install frontend dependencies with pnpm"
+dir = "web"
+run = "pnpm install"
+
+[tasks."web:dev"]
+description = "Start Vite+ dev server"
+dir = "web"
+run = "pnpm dev"
+
+[tasks."web:build"]
+description = "Build React production bundle with Vite+"
+dir = "web"
+run = "pnpm build"
+
+[tasks."web:test"]
+description = "Run Vitest unit tests via Vite+"
+dir = "web"
+run = "pnpm test -- --run"
+
+[tasks."web:format"]
+description = "Format frontend code with Vite+ (Oxfmt)"
+dir = "web"
+run = "pnpm exec vp fmt"
+
+[tasks."web:lint"]
+description = "Lint frontend code with Vite+ (Oxlint)"
+dir = "pnpm exec vp lint"
+
+[tasks."web:check"]
+description = "Run Vite+ unified check (fmt + lint + types)"
+dir = "web"
+run = "pnpm check"
+
+[tasks."api:gen"]
+description = "Regenerate TypeScript API schema from running Spring Boot OpenAPI spec"
+dir = "web"
+run = "pnpm api:gen"

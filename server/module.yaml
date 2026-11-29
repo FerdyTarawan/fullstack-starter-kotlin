@@ -1,0 +1,21 @@
+product: jvm/app
+
+settings:
+  jvm:
+    mainClass: com.template.server.ApplicationKt
+  springBoot:
+    enabled: true
+  kotlin:
+    serialization:
+      enabled: true
+
+dependencies:
+  - ../shared
+  - org.springframework.boot:spring-boot-starter-web
+  - com.fasterxml.jackson.module:jackson-module-kotlin
+  - org.jetbrains.kotlin:kotlin-reflect
+  - org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1
+
+test-dependencies:
+  - org.springframework.boot:spring-boot-starter-test
+  - org.springframework.boot:spring-boot-starter-webmvc-test

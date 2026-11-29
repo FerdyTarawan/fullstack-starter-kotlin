@@ -1,0 +1,36 @@
+# Kotlin Toolchain & JVM
+build/
+.kotlin/
+.amper/
+*.log
+*.hprof
+
+# Frontend (VitePlus / TanStack Start / pnpm)
+web/node_modules/
+web/dist/
+web/.output/
+web/.vinxi/
+web/.tanstack/
+web/src/routeTree.gen.ts
+.vite/
+
+# OS & Editors
+.DS_Store
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/vp-fmt
+!.vscode/vp-lint
+web/.vscode/*
+!web/.vscode/extensions.json
+!web/.vscode/settings.json
+.idea/*
+!.idea/externalDependencies.xml
+!.idea/OxfmtSettings.xml
+!.idea/OxcSettings.xml
+
+# Local env files
+.env
+.env.local
+.env.*.local

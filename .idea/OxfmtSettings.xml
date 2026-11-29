@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="OxfmtSettings">
+    <option name="binaryPath" value="$PROJECT_DIR$/.vscode/vp-fmt" />
+    <option name="configPath" value="$PROJECT_DIR$/web/vite.config.ts" />
+    <option name="configurationMode" value="MANUAL" />
+    <option name="disableNestedConfig" value="true" />
+    <option name="fixAllOnSave" value="true" />
+    <option name="preferOxfmtCodeStyleSettings" value="true" />
+  </component>
+</project>

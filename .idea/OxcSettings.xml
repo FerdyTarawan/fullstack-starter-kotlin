@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="OxcSettings">
+    <option name="binaryPath" value="$PROJECT_DIR$/.vscode/vp-lint" />
+    <option name="configPath" value="$PROJECT_DIR$/web/vite.config.ts" />
+    <option name="configurationMode" value="MANUAL" />
+    <option name="fixAllOnSave" value="true" />
+    <option name="typeAware" value="true" />
+  </component>
+</project>

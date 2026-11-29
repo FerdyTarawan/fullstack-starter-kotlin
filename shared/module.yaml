@@ -1,0 +1,17 @@
+product:
+  type: lib
+  platforms:
+    - jvm
+    # Uncomment to extend to KMP targets:
+    # - android
+    # - iosArm64
+    # - iosSimulatorArm64
+    # - wasmJs
+
+settings:
+  kotlin:
+    serialization:
+      enabled: true
+
+dependencies:
+  - $kotlin.serialization.json

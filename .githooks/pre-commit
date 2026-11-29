@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+set -eu
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+# 1. Frontend staged files -> Vite+ staged runner (Oxfmt + Oxlint + typecheck)
+if echo "$STAGED_FILES" | grep -q '^web/'; then
+  echo "Running Vite+ staged checks..."
+  pnpm --dir web exec vp staged
+fi
+
+# 2. Kotlin staged files -> ktlint auto-format + re-stage
+KOTLIN_FILES="$(echo "$STAGED_FILES" | grep -E '\.kts?$' || true)"
+if [ -n "$KOTLIN_FILES" ]; then
+  if command -v ktlint >/dev/null 2>&1; then
+    echo "Running ktlint on staged Kotlin files..."
+    echo "$KOTLIN_FILES" | xargs ktlint --format
+    echo "$KOTLIN_FILES" | xargs git add
+  else
+    echo "Warning: ktlint not found in PATH. Run 'mise install' to enable Kotlin pre-commit formatting." >&2
+  fi
+fi
