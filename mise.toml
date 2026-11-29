@@ -4,6 +4,7 @@ kotlin-toolchain = "0.14.1"
 node = "26"
 pnpm = "12.15.0"
 ktlint = "latest"
+watchexec = "latest"
 
 # --- Setup ---
 [tasks.setup]
@@ -57,8 +58,13 @@ description = "Lint Kotlin sources with ktlint"
 run = "ktlint 'shared/**/*.kt' 'server/**/*.kt'"
 
 [tasks."server:dev"]
-description = "Start Spring Boot dev server"
-run = "./kotlin run -m server"
+description = "Start Spring Boot dev server with automatic DevTools hot reload"
+run = """
+watchexec --postpone --watch shared/src --watch server/src --watch server/resources -- ./kotlin build &
+WATCH_PID=$!
+trap 'kill $WATCH_PID 2>/dev/null || true' EXIT INT TERM
+./kotlin run -m server "$@"
+"""
 
 # --- Frontend (VitePlus + pnpm) Tasks ---
 [tasks."web:install"]

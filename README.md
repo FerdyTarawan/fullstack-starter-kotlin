@@ -4,7 +4,7 @@ A clean, reusable fullstack starter template designed to minimize boilerplate wh
 
 ## Tech Stack
 
-- **Tooling & Task Runner:** [Mise](https://mise.jdx.dev/) (`mise.toml`) — manages `java` (`zulu-25`), `kotlin-toolchain` (`0.14.1`), `node` (`26`), `pnpm` (`12.15.0`), and `ktlint`
+- **Tooling & Task Runner:** [Mise](https://mise.jdx.dev/) (`mise.toml`) — manages `java` (`zulu-25`), `kotlin-toolchain` (`0.14.1`), `node` (`26`), `pnpm` (`12.15.0`), `ktlint`, and `watchexec`
 - **Kotlin Build Tool:** [JetBrains Kotlin Toolchain](https://kotlin-toolchain.org/) (`project.yaml`, `module.yaml`, `./kotlin`)
 - **Backend (`server/`):** Spring Boot + Kotlin + Springdoc OpenAPI 3 (`/v3/api-docs`, `/swagger-ui.html`)
 - **Shared KMP Module (`shared/`):** Multiplatform library (`type: lib`) with `@Serializable` DTOs (`kotlinx.serialization`)
@@ -86,6 +86,7 @@ Individual module subtasks (`kotlin:build`, `kotlin:test`, `kotlin:format`, `kot
    - Check **Reformat code**
    - Check **Run Oxlint** (for auto-fixes on save in `web/`)
 3. Under **Settings → Tools → KtLint**, choose **Distract-Free** mode to auto-format Kotlin files using `.editorconfig`.
+4. **Spring Boot DevTools auto-reload:** `mise run server:dev` (and `mise run dev`) automatically runs `watchexec` alongside `./kotlin run -m server` to recompile `shared/` and `server/` on file changes, triggering a fast (~200ms) Spring Boot DevTools context restart. If you run the server directly from IntelliJ IDEA instead of Mise, press `⌘F9` (Build Project) or enable **Settings → Build, Execution, Deployment → Compiler → Build project automatically** + **Settings → Advanced Settings → Allow auto-make to start even if developed application is currently running**.
 
 ---
 

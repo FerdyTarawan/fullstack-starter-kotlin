@@ -3,8 +3,10 @@ product: jvm/app
 settings:
   jvm:
     mainClass: com.template.server.ApplicationKt
+    runtimeClasspathMode: classes
   springBoot:
     enabled: true
+    version: 4.2.0
   kotlin:
     serialization:
       enabled: true
@@ -12,6 +14,7 @@ settings:
 dependencies:
   - ../shared
   - $libs.spring.boot.starter.web
+  - $libs.spring.boot.devtools: runtime-only
   - $libs.jackson.module.kotlin
   - $libs.kotlin.reflect
   - $libs.springdoc.openapi.starter.webmvc.ui
