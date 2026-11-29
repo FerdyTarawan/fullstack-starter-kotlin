@@ -31,7 +31,7 @@ const config = defineConfig({
       "eslint.config.js",
       ".prettierrc",
       "src/routeTree.gen.ts",
-      "src/api/schema.d.ts",
+      "src/api/generated/**",
     ],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
@@ -272,7 +272,7 @@ const config = defineConfig({
       "pnpm-lock.yaml",
       "yarn.lock",
       "src/routeTree.gen.ts",
-      "src/api/schema.d.ts",
+      "src/api/generated/**",
     ],
   },
   resolve: { tsconfigPaths: true },

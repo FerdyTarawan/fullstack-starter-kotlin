@@ -4,25 +4,25 @@ import { describe, expect, it, vi } from "vite-plus/test"
 
 import { HomePage } from "./index"
 
-vi.mock("@/api/client", () => ({
-  $api: {
-    useQuery: () => ({
-      data: {
-        status: "UP",
-        service: "server",
-        timestamp: "2026-11-29T00:00:00Z",
-      },
-      isLoading: false,
-      isFetching: false,
-      isError: false,
-      refetch: vi.fn(),
-    }),
-  },
+vi.mock("@/api/generated/sdk.gen", () => ({
+  health: vi.fn().mockResolvedValue({
+    data: {
+      status: "UP",
+      service: "server",
+      timestamp: "2026-11-29T00:00:00Z",
+    },
+  }),
 }))
 
 describe("HomePage", () => {
-  it("renders backend status returned by the API", () => {
-    const queryClient = new QueryClient()
+  it("renders backend status returned by the API", async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: {
+        queries: {
+          retry: false,
+        },
+      },
+    })
 
     render(
       <QueryClientProvider client={queryClient}>
@@ -31,7 +31,7 @@ describe("HomePage", () => {
     )
 
     expect(screen.getByText("Backend Status")).toBeInTheDocument()
-    expect(screen.getByText("UP")).toBeInTheDocument()
+    expect(await screen.findByText("UP")).toBeInTheDocument()
     expect(screen.getByText("server")).toBeInTheDocument()
     expect(screen.getByText("2026-11-29T00:00:00Z")).toBeInTheDocument()
   })

@@ -1,15 +1,14 @@
+import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 
-import { $api } from "@/api/client"
+import { healthOptions } from "@/api/generated/@tanstack/react-query.gen"
 import { Button } from "@/components/ui/button"
 
 export const Route = createFileRoute("/")({ component: HomePage })
 
 export function HomePage() {
-  const { data, isLoading, isFetching, isError, refetch } = $api.useQuery(
-    "get",
-    "/api/health"
-  )
+  const { data, isLoading, isFetching, isError, refetch } =
+    useQuery(healthOptions())
 
   return (
     <main className="mx-auto flex min-h-svh max-w-2xl flex-col justify-center p-6">

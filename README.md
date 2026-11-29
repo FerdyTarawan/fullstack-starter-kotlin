@@ -8,7 +8,7 @@ A clean, reusable fullstack starter template designed to minimize boilerplate wh
 - **Kotlin Build Tool:** [JetBrains Kotlin Toolchain](https://kotlin-toolchain.org/) (`project.yaml`, `module.yaml`, `./kotlin`)
 - **Backend (`server/`):** Spring Boot + Kotlin + Springdoc OpenAPI 3 (`/v3/api-docs`, `/swagger-ui.html`)
 - **Shared KMP Module (`shared/`):** Multiplatform library (`type: lib`) with `@Serializable` DTOs (`kotlinx.serialization`)
-- **Frontend (`web/`):** React 19 + TypeScript + [TanStack Start](https://tanstack.com/start) (SSR / SSG / SPA) + [TanStack Query](https://tanstack.com/query) + `openapi-fetch` / `openapi-react-query` + Tailwind CSS v4 + shadcn/ui + [React Aria Components](https://react-spectrum.adobe.com/react-aria/components.html), powered by [Vite+](https://viteplus.dev/) (`vp`) and `pnpm`
+- **Frontend (`web/`):** React 19 + TypeScript + [TanStack Start](https://tanstack.com/start) (SSR / SSG / SPA) + [TanStack Query](https://tanstack.com/query) + [Hey API](https://heyapi.dev/) (`@hey-api/openapi-ts` typed SDK + TanStack Query plugin) + Tailwind CSS v4 + shadcn/ui + [React Aria Components](https://react-spectrum.adobe.com/react-aria/components.html), powered by [Vite+](https://viteplus.dev/) (`vp`) and `pnpm`
 
 ---
 
@@ -61,7 +61,7 @@ Run tasks from the repository root with `mise run <task>`:
 | `mise run format` | Format Kotlin (`ktlint`) and frontend (`vp fmt`) |
 | `mise run lint` | Lint Kotlin (`ktlint`) and frontend (`vp lint`) |
 | `mise run check` | Run all linters, format/type checks, and tests |
-| `mise run api:gen` | Regenerate `web/src/api/schema.d.ts` from a running Spring Boot server |
+| `mise run api:gen` | Regenerate Hey API SDK & TanStack Query hooks in `web/src/api/generated/` from a running Spring Boot server |
 
 Individual module subtasks (`kotlin:build`, `kotlin:test`, `kotlin:format`, `kotlin:lint`, `server:dev`, `web:dev`, `web:build`, `web:test`, `web:format`, `web:lint`, `web:check`) can also be run directly.
 
