@@ -25,6 +25,12 @@ A clean, reusable fullstack starter template designed to minimize boilerplate wh
 ├── shared/                       # KMP-ready shared DTOs & domain logic
 ├── server/                       # Spring Boot API server
 └── web/                          # TanStack Start + Vite+ frontend
+    └── src/
+        ├── api/                  # Shared Hey API runtime config & generated SDK
+        ├── components/           # Shared cross-domain UI components (shadcn ui/, etc.)
+        ├── lib/                  # Shared utilities
+        ├── modules/              # Domain modules (pages/, components/, hooks/)
+        └── routes/               # Thin TanStack Router route files delegating to modules/
 ```
 
 ---

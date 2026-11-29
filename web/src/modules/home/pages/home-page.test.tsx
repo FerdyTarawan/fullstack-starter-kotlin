@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vite-plus/test"
 
-import { HomePage } from "./index"
+import { HomePage } from "./home-page"
 
 vi.mock("@/api/generated/sdk.gen", () => ({
   health: vi.fn().mockResolvedValue({
