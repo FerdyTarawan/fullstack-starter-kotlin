@@ -92,40 +92,65 @@ Individual module subtasks (`kotlin:build`, `kotlin:test`, `kotlin:format`, `kot
 
 ## Extending to KMP Mobile Clients
 
+This template aligns with JetBrains' [recommended KMP project structure](https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html). Keep `shared/` strictly **UI-free** (server ↔ client DTOs, enums, and pure validation rules) so `server/` never pulls in Compose or client-only dependencies.
+
 When a project created from this template is ready for mobile or desktop Kotlin clients:
 
 1. **Enable target platforms in `shared/module.yaml`:**
-   Uncomment `android`, `iosArm64`, `iosSimulatorArm64` (or `wasmJs` / `macosArm64`) under `product.platforms` (keep `jvm` for `server/`). Add platform-specific `expect`/`actual` code in `shared/src@android/`, `shared/src@ios/`, etc.
-2. **Add a shared Ktor HTTP client (optional):**
-   Add `io.ktor:ktor-client-core` in `shared/module.yaml` (`dependencies@android` → `ktor-client-okhttp`, `dependencies@ios` → `ktor-client-darwin`) so mobile apps consume your Spring Boot API using the exact same `@Serializable` DTOs.
-3. **Create client app modules:**
-   - `android-app/module.yaml` with `product: android/app` and `dependencies: [ ../shared ]`
-   - `ios-app/module.yaml` with `product: ios/app` and `dependencies: [ ../shared ]`
-4. **Register modules in `project.yaml`:**
+   Uncomment `android`, `iosArm64`, `iosSimulatorArm64` (or `wasmJs` / `macosArm64`) under `product.platforms` (keep `jvm` for `server/`). Put platform-specific `expect`/`actual` code in `shared/src@android/`, `shared/src@ios/`, etc.
+2. **Group KMP client modules under `app/`:**
+   - `app/sharedUI/` — Compose Multiplatform UI (depends on `../../shared`). If any platform uses native UI (e.g. pure SwiftUI on iOS), add a separate `app/sharedLogic/` module for client-only state & Ktor networking instead of pulling Compose into native apps.
+   - `app/androidApp/` — Android entry point (`product: android/app`)
+   - `app/iosApp/` — iOS entry point (`product: ios/app`)
+   - `app/desktopApp/` — Desktop entry point (`product: jvm/app`, optional dev target that enables Compose Hot Reload without needing an emulator or Xcode)
+
+   ```text
+   ├── shared/              # Server <-> Client DTOs, enums & pure validation (UI-free)
+   ├── server/              # Spring Boot backend
+   ├── web/                 # React + TanStack Start frontend
+   └── app/
+       ├── sharedUI/        # Shared Compose Multiplatform UI (depends on ../../shared)
+       ├── androidApp/      # Android entry point
+       ├── iosApp/          # iOS entry point
+       └── desktopApp/      # Desktop entry point (Compose Hot Reload dev target)
+   ```
+3. **Register modules alphabetically in `project.yaml`:**
    ```yaml
    modules:
-     - shared
+     - app/androidApp
+     - app/desktopApp
+     - app/iosApp
+     - app/sharedUI
      - server
-     - android-app
-     - ios-app
+     - shared
    ```
-5. **Update `mise.toml`:**
-   Add the new module globs to `kotlin:format` / `kotlin:lint` (and any `android:dev` / `ios:dev` helper tasks).
+4. **Update `mise.toml`:**
+   Add `'app/**/*.kt'` to `kotlin:format` / `kotlin:lint` (and any `android:dev` / `ios:dev` / `desktop:dev` helper tasks).
 
 ---
 
 ## Adding Persistence (Per-Project Opt-In)
 
-Persistence is intentionally omitted from the base template so each project can choose its own database and access layer. To add Spring Data JDBC + Flyway + PostgreSQL later, add the starters to `server/module.yaml`:
+Persistence is intentionally omitted from the base template so each project can choose its own database and access layer. To add Spring Data JDBC + Flyway + PostgreSQL later, add the entries to `libs.versions.toml` and reference them in `server/module.yaml`:
+
+```toml
+# libs.versions.toml
+[libraries]
+spring-boot-starter-data-jdbc = { module = "org.springframework.boot:spring-boot-starter-data-jdbc" }
+flyway-core = { module = "org.flywaydb:flyway-core" }
+flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+postgresql = { module = "org.postgresql:postgresql" }
+```
 
 ```yaml
+# server/module.yaml
 dependencies:
   - ../shared
-  - org.springframework.boot:spring-boot-starter-web
-  - org.springframework.boot:spring-boot-starter-data-jdbc
-  - org.flywaydb:flyway-core
-  - org.flywaydb:flyway-database-postgresql
-  - org.postgresql:postgresql
+  - $libs.spring.boot.starter.web
+  - $libs.spring.boot.starter.data.jdbc
+  - $libs.flyway.core
+  - $libs.flyway.database.postgresql
+  - $libs.postgresql: runtime-only
 ```
 
 (Or swap `spring-boot-starter-data-jdbc` for `spring-boot-starter-data-jpa`.)
