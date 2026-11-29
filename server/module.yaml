@@ -13,9 +13,9 @@ settings:
 
 dependencies:
   - ../shared
+  - $kotlin.serialization.json
   - $libs.spring.boot.starter.web
   - $libs.spring.boot.devtools: runtime-only
-  - $libs.jackson.module.kotlin
   - $libs.kotlin.reflect
   - $libs.springdoc.openapi.starter.webmvc.ui
 
