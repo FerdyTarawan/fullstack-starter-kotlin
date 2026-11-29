@@ -17,6 +17,7 @@ A clean, reusable fullstack starter template designed to minimize boilerplate wh
 ```text
 ├── mise.toml                     # Pinned tool versions & polyglot task aggregator
 ├── project.yaml                  # Kotlin Toolchain workspace manifest
+├── libs.versions.toml            # Centralized Kotlin/JVM dependency version catalog
 ├── kotlin / kotlin.bat           # Kotlin Toolchain wrappers
 ├── .editorconfig                 # Cross-IDE & ktlint formatting baseline
 ├── .githooks/pre-commit          # Polyglot pre-commit hook (vp staged + ktlint)

@@ -11,11 +11,11 @@ settings:
 
 dependencies:
   - ../shared
-  - org.springframework.boot:spring-boot-starter-web
-  - com.fasterxml.jackson.module:jackson-module-kotlin
-  - org.jetbrains.kotlin:kotlin-reflect
-  - org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1
+  - $libs.spring.boot.starter.web
+  - $libs.jackson.module.kotlin
+  - $libs.kotlin.reflect
+  - $libs.springdoc.openapi.starter.webmvc.ui
 
 test-dependencies:
-  - org.springframework.boot:spring-boot-starter-test
-  - org.springframework.boot:spring-boot-starter-webmvc-test
+  - $libs.spring.boot.starter.test
+  - $libs.spring.boot.starter.webmvc.test
